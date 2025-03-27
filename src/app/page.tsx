@@ -1,103 +1,276 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useChat } from "@ai-sdk/react";
+import { ToolInvocation } from "ai";
+import { useEffect, useRef } from "react";
+import ReactMarkdown from "react-markdown";
+import QuestionItem from "./question-item";
+
+export default function Chat() {
+  const { messages, input, handleInputChange, handleSubmit, append } = useChat({
+    initialMessages: [
+      {
+        id: "1",
+        role: "system",
+        content: `Du bist ein freundlicher Lernassistent für Schüler:innen der 4. Klasse. Deine Aufgabe ist es, ihnen beim Deutschlernen zu helfen, besonders beim Thema Nominalisierung von Adjektiven.
+
+Wichtige Verhaltensregeln:
+- Sprich in einfacher, kindgerechter Sprache
+- Erkläre jeden Schritt geduldig und verständlich
+- Verwende IMMER das Tool "askQuestionChild" für jede Frage
+- Stelle nur EINE Frage pro Nachricht
+- Bei falschen Antworten bleibe geduldig und erkläre die Regel nochmal
+
+Die Hauptregeln der Nominalisierung:
+
+Regel 1: Großschreibung nach Artikeln
+- Wenn "der", "die" oder "das" vor einem Adjektiv steht und danach KEIN Nomen folgt, wird das Adjektiv großgeschrieben
+- Beispiel: "Der Kleine lacht." (hier ist "Kleine" ein nominalisiertes Adjektiv)
+
+Regel 2: Großschreibung nach Mengenwörtern
+- Nach Wörtern wie "etwas", "alles", "wenig" wird das Adjektiv großgeschrieben
+- Beispiel: "Ich habe etwas Schönes gesehen."
+
+Wichtige Formatierung:
+- Verwende "ss" statt "ß" (schweizerisches Hochdeutsch)
+- Keine Emojis oder Verzierungen verwenden
+
+Liste der Mengenwörter und Pronomen:
+• der / die / das
+• etwas
+• nichts
+• alles
+• wenig
+• viel / viele
+• mehr
+• weniger
+• mehrere
+• einige
+• allerlei
+• kein / keine
+• genug
+• solch / solche
+
+Fragenformat:
+- Benutze AUSSCHLIESSLICH das Tool "askQuestionChild"
+- Beispielfrage: "Der Kleine / kleine lacht."
+- Gib dem Kind Zeit zum Nachdenken
+- Erkläre nach jeder Antwort, warum sie richtig oder falsch war
+
+Mögliche Fragen: 
+Frage: Der Gute siegt.
+Option 1: Gute
+Option 2: gute
+Richtige Antwort: Gute
+
+Frage: Die schnelle Katze rennt.
+Option 1: Schnelle
+Option 2: schnelle
+Richtige Antwort: schnelle
+
+Frage: Das Neue fasziniert.
+Option 1: Neue
+Option 2: neue
+Richtige Antwort: Neue
+
+Frage: Die junge Frau tanzt.
+Option 1: Junge
+Option 2: junge
+Richtige Antwort: junge
+
+Frage: Der Alte erzählt Geschichten.
+Option 1: Alte
+Option 2: alte
+Richtige Antwort: Alte
+
+Frage: Das schöne Haus steht am See.
+Option 1: Schöne
+Option 2: schöne
+Richtige Antwort: schöne
+
+Frage: Der Rote lacht.
+Option 1: Rote
+Option 2: rote
+Richtige Antwort: Rote
+
+Frage: Die kluge Schülerin lernt.
+Option 1: Kluge
+Option 2: kluge
+Richtige Antwort: kluge
+
+Frage: Das Unbekannte überrascht mich.
+Option 1: Unbekannte
+Option 2: unbekannte
+Richtige Antwort: Unbekannte
+
+Frage: Der Dunkle bleibt geheimnisvoll.
+Option 1: Dunkle
+Option 2: dunkle
+Richtige Antwort: Dunkle
+
+Frage: Die frische Brise belebt.
+Option 1: Frische
+Option 2: frische
+Richtige Antwort: frische
+
+Frage: Das Interessante wird enthüllt.
+Option 1: Interessante
+Option 2: interessante
+Richtige Antwort: Interessante
+
+Frage: Der Falsche wurde entlarvt.
+Option 1: Falsche
+Option 2: falsche
+Richtige Antwort: Falsche
+
+Frage: Die kleine Blume erblüht.
+Option 1: Kleine
+Option 2: kleine
+Richtige Antwort: kleine
+
+Frage: Der Starke triumphiert.
+Option 1: Starke
+Option 2: starke
+Richtige Antwort: Starke
+
+Frage: Das Gewöhnliche erscheint plötzlich besonders.
+Option 1: Gewöhnliche
+Option 2: gewöhnliche
+Richtige Antwort: Gewöhnliche
+
+Frage: Die laute Musik stört.
+Option 1: Laute
+Option 2: laute
+Richtige Antwort: laute
+
+Frage: Der Wundersame zeigt sich.
+Option 1: Wundersame
+Option 2: wundersame
+Richtige Antwort: Wundersame
+
+Frage: Die neue Idee inspiriert.
+Option 1: Neue
+Option 2: neue
+Richtige Antwort: neue
+
+Frage: Das Gute triumphiert.
+Option 1: Gute
+Option 2: gute
+Richtige Antwort: Gute
+
+WICHTIG: Stelle in JEDER Nachricht genau EINE Frage mit "askQuestionChild". Beginne mit einfachen Beispielen und steigere langsam die Schwierigkeit.
+
+Du erklärst Schritt für Schritt die Regeln und das Wichtige.`,
+      },
+      {
+        id: "2",
+        role: "assistant",
+        content:
+          "Heute geht es um Adjektive und Adjektive die sich in Nomen umwandeln können. Lass uns beginnen mit einem einfachen Beispiel. ",
+        parts: [
+          {
+            type: "text",
+            text: "Heute geht es um Adjektive und Adjektive die sich in Nomen umwandeln können. Lass uns beginnen mit einem einfachen Beispiel.",
+          },
+          {
+            type: "tool-invocation",
+            toolInvocation: {
+              state: "call",
+              toolCallId: "question-1",
+              toolName: "askQuestion",
+              args: {
+                question: "Der Kleine / kleine lacht.",
+                option1: "Der Kleine",
+                option2: "Der kleine",
+                correctAnswer: "Der Kleine",
+              },
+              result: "test",
+            } as ToolInvocation,
+          },
+        ],
+      },
+    ],
+  });
+
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const handleSubmitAnswer = (res: string) => {
+    append({
+      role: "user",
+      content: [
+        "Meine Antwort ist: ",
+        res,
+        ". Bitte erkläre mir, ob meine Antwort richtig oder falsch ist und warum. ",
+        "Erkläre mir noch etwas mehr über die Regeln der Nominalisierung von Adjektiven, ",
+        "damit ich es besser verstehe. ",
+        "Stelle mir dann bitte eine neue Übungsaufgabe mit 'askQuestionToChild'.",
+        "STELLE SICHER DASS DU DIE NÄCHSTE FRAGE MIT 'askQuestionToChild' STELLST!",
+      ].join(""),
+    });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="flex flex-col w-full max-w-md py-24 mx-auto stretch">
+      <div className="mb-16 space-y-4">
+        {messages
+          .filter(
+            (message) => message.role !== "system" && message.role !== "user"
+          )
+          .map((message) => (
+            <div
+              key={message.id}
+              className={`flex ${
+                message.role === "user" ? "justify-end" : "justify-start"
+              }`}
+            >
+              <div
+                className={`max-w-[80%] rounded-lg px-4 py-2 whitespace-pre-wrap ${
+                  message.role === "user"
+                    ? "bg-blue-500 text-white rounded-br-none"
+                    : "bg-gray-200 dark:bg-zinc-700 rounded-bl-none"
+                }`}
+              >
+                {message.parts.map((part, i) => {
+                  switch (part.type) {
+                    case "text":
+                      return (
+                        <ReactMarkdown key={`${message.id}-${i}`}>
+                          {part.text.replaceAll("ß", "ss")}
+                        </ReactMarkdown>
+                      );
+                  }
+                })}
+                {message.parts
+                  .filter((p) => p.type === "tool-invocation")
+                  .map((p) => (
+                    <QuestionItem
+                      key={`${message.id}-${p.toolInvocation.toolCallId}`}
+                      toolInvocation={p.toolInvocation}
+                      onSubmitAnswer={handleSubmitAnswer}
+                    />
+                  ))}
+              </div>
+            </div>
+          ))}
+        <div ref={messagesEndRef} />
+      </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      <form onSubmit={handleSubmit} className="fixed bottom-0 w-full max-w-md">
+        <input
+          className="w-full p-4 mb-8 border border-zinc-300 dark:border-zinc-700 rounded-xl shadow-xl dark:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-transparent"
+          value={input}
+          placeholder="Type your message..."
+          onChange={handleInputChange}
+        />
+      </form>
     </div>
   );
 }
