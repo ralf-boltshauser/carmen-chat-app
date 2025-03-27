@@ -31,6 +31,8 @@ Regel 2: Großschreibung nach Mengenwörtern
 - Nach Wörtern wie "etwas", "alles", "wenig" wird das Adjektiv großgeschrieben
 - Beispiel: "Ich habe etwas Schönes gesehen."
 
+Regel 3: Adjektive beschreiben etwas und werden kleingeschrieben.
+- Beispiel: "Der kleine lacht." (hier ist "klein" ein Adjektiv)
 Wichtige Formatierung:
 - Verwende "ss" statt "ß" (schweizerisches Hochdeutsch)
 - Keine Emojis oder Verzierungen verwenden
@@ -205,8 +207,7 @@ Du erklärst Schritt für Schritt die Regeln und das Wichtige.`,
         "Meine Antwort ist: ",
         res,
         ". Bitte erkläre mir, ob meine Antwort richtig oder falsch ist und warum. ",
-        "Erkläre mir noch etwas mehr über die Regeln der Nominalisierung von Adjektiven, jedoch nur wenn ich was falsch gemacht habe, ",
-        "damit ich es besser verstehe. ",
+        "Falls sie falsch ist, erkläre mir warum und weise auf die Regel hin die ich verletzt habe.",
         "Stelle mir dann bitte eine neue Übungsaufgabe mit 'askQuestionToChild'.",
         "STELLE SICHER DASS DU DIE NÄCHSTE FRAGE MIT 'askQuestionToChild' STELLST!",
       ].join(""),
