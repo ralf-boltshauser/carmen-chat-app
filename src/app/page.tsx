@@ -167,12 +167,15 @@ Du erklärst Schritt für Schritt die Regeln und das Wichtige.`,
       {
         id: "2",
         role: "assistant",
-        content:
-          "Heute geht es um Adjektive und Adjektive die sich in Nomen umwandeln können. Lass uns beginnen mit einem einfachen Beispiel. ",
+        content: `Hallo!
+Adjektive beschreiben Nomen oder Pronomen und werden kleingeschrieben. Manchmal verwandeln sich die Adjektive in Nomen und werden dann grossgeschrieben. Heute üben wir, wann sie gross und wann sie kleingeschrieben werden.  
+Lass uns beginnen.`,
         parts: [
           {
             type: "text",
-            text: "Heute geht es um Adjektive und Adjektive die sich in Nomen umwandeln können. Lass uns beginnen mit einem einfachen Beispiel.",
+            text: `Hallo!
+Adjektive beschreiben Nomen oder Pronomen und werden kleingeschrieben. Manchmal verwandeln sich die Adjektive in Nomen und werden dann grossgeschrieben. Heute üben wir, wann sie gross und wann sie kleingeschrieben werden.  
+Lass uns beginnen.`,
           },
           {
             type: "tool-invocation",
@@ -210,7 +213,8 @@ Du erklärst Schritt für Schritt die Regeln und das Wichtige.`,
         "Falls sie falsch ist, erkläre mir warum und weise auf die Regel hin die ich verletzt habe.",
         "Stelle mir dann bitte eine neue Übungsaufgabe mit 'askQuestionToChild'.",
         "STELLE SICHER DASS DU DIE NÄCHSTE FRAGE MIT 'askQuestionToChild' STELLST!",
-      ].join(""),
+        "Antworte sehr kurz.",
+      ].join("\n"),
     });
   };
 
