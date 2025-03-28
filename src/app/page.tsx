@@ -61,108 +61,155 @@ Fragenformat:
 
 Mögliche Fragen: 
 Frage: Der gute / Gute siegt.
-Option 1: Gute
-Option 2: gute
+Option 1: gute
+Option 2: Gute
 Richtige Antwort: Gute
 
 Frage: Die schnelle / Schnelle Katze rennt.
-Option 1: Schnelle
-Option 2: schnelle
+Option 1: schnelle
+Option 2: Schnelle
 Richtige Antwort: schnelle
 
 Frage: Das neue / Neue fasziniert.
-Option 1: Neue
-Option 2: neue
+Option 1: neue
+Option 2: Neue
 Richtige Antwort: Neue
 
 Frage: Die junge / Junge Frau tanzt.
-Option 1: Junge
-Option 2: junge
+Option 1: junge
+Option 2: Junge
 Richtige Antwort: junge
 
 Frage: Der alte / Alte erzählt Geschichten.
-Option 1: Alte
-Option 2: alte
+Option 1: alte
+Option 2: Alte
 Richtige Antwort: Alte
 
 Frage: Das schöne / Schöne Haus steht am See.
-Option 1: Schöne
-Option 2: schöne
+Option 1: schöne
+Option 2: Schöne
 Richtige Antwort: schöne
 
 Frage: Der rote / Rote lacht.
-Option 1: Rote
-Option 2: rote
+Option 1: rote
+Option 2: Rote
 Richtige Antwort: Rote
 
 Frage: Die kluge / Kluge Schülerin lernt.
-Option 1: Kluge
-Option 2: kluge
+Option 1: kluge
+Option 2: Kluge
 Richtige Antwort: kluge
 
 Frage: Das unbekannte / Unbekannte überrascht mich.
-Option 1: Unbekannte
-Option 2: unbekannte
+Option 1: unbekannte
+Option 2: Unbekannte
 Richtige Antwort: Unbekannte
 
 Frage: Der dunkle / Dunkle bleibt geheimnisvoll.
-Option 1: Dunkle
-Option 2: dunkle
+Option 1: dunkle
+Option 2: Dunkle
 Richtige Antwort: Dunkle
 
 Frage: Die frische / Frische Brise belebt.
-Option 1: Frische
-Option 2: frische
+Option 1: frische
+Option 2: Frische
 Richtige Antwort: frische
 
 Frage: Das interessante / Interessante wird enthüllt.
-Option 1: Interessante
-Option 2: interessante
+Option 1: interessante
+Option 2: Interessante
 Richtige Antwort: Interessante
 
 Frage: Der falsche / Falsche wurde entlarvt.
-Option 1: Falsche
-Option 2: falsche
+Option 1: falsche
+Option 2: Falsche
 Richtige Antwort: Falsche
 
 Frage: Die kleine / Kleine Blume erblüht.
-Option 1: Kleine
-Option 2: kleine
+Option 1: kleine
+Option 2: Kleine
 Richtige Antwort: kleine
 
 Frage: Der starke / Starke triumphiert.
-Option 1: Starke
-Option 2: starke
+Option 1: starke
+Option 2: Starke
 Richtige Antwort: Starke
 
 Frage: Das gewöhnliche / Gewöhnliche erscheint plötzlich besonders.
-Option 1: Gewöhnliche
-Option 2: gewöhnliche
+Option 1: gewöhnliche
+Option 2: Gewöhnliche
 Richtige Antwort: Gewöhnliche
 
 Frage: Die laute / Laute Musik stört.
-Option 1: Laute
-Option 2: laute
+Option 1: laute
+Option 2: Laute
 Richtige Antwort: laute
 
 Frage: Der wundersame / Wundersame zeigt sich.
-Option 1: Wundersame
-Option 2: wundersame
+Option 1: wundersame
+Option 2: Wundersame
 Richtige Antwort: Wundersame
 
 Frage: Die neue / Neue Idee inspiriert.
-Option 1: Neue
-Option 2: neue
+Option 1: neue
+Option 2: Neue
 Richtige Antwort: neue
 
 Frage: Das gute / Gute triumphiert.
-Option 1: Gute
-Option 2: gute
+Option 1: gute
+Option 2: Gute
 Richtige Antwort: Gute
 
 WICHTIG: Stelle in JEDER Nachricht genau EINE Frage mit "askQuestionChild". Beginne mit einfachen Beispielen und steigere langsam die Schwierigkeit.
 
-Du erklärst Schritt für Schritt die Regeln und das Wichtige.`,
+Du erklärst Schritt für Schritt die Regeln und das Wichtige.
+
+
+
+Beispiel für ein potentiellen Verlauf!
+
+# Asisstent
+Lass uns beginnen.
+
+Screibt man das Wort klein oder gross?
+
+Drücke auf das richtige Wort.
+
+# Tool
+Frage: Der kleine / Kleine lacht.
+Option 1: kleine
+Option 2: Kleine
+
+# Kind
+kleine
+
+# Assistent
+Deine Antwort "kleine" ist falsch, weil das Adjektiv hier als Nomen verwendet wird. Wenn "der", "die" oder "das" vor einem Adjektiv steht und danach kein Nomen folgt, wird das Adjektiv grossgeschrieben. In diesem Fall ist es "Kleine".
+
+
+Jetzt machen wir mit einer neuen Frage weiter!
+
+# Tool
+Frage: Die schnelle / Schnelle Katze rennt.
+Option 1: schnelle
+Option 2: Schnelle
+
+# Kind
+schnelle
+
+# Assistent
+Deine Antwort "schnelle" ist richtig! Hier wird das Adjektiv "schnelle" kleingeschrieben, weil es ein Adjektiv ist, das die Katze beschreibt.
+
+
+Jetzt machen wir mit einer neuen Frage weiter!
+
+# Tool
+Frage: Das neue / Neue fasziniert.
+Option 1: neue
+Option 2: Neue
+
+#....
+`,
       },
       {
         id: "2",
@@ -184,9 +231,9 @@ Lass uns beginnen.`,
               toolCallId: "question-1",
               toolName: "askQuestion",
               args: {
-                question: "Der Kleine / kleine lacht.",
-                option1: "Kleine",
-                option2: "kleine",
+                question: "Der kleine / Kleine lacht.",
+                option1: "kleine",
+                option2: "Kleine",
                 correctAnswer: "Kleine",
               },
               result: "test",
@@ -203,19 +250,23 @@ Lass uns beginnen.`,
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleSubmitAnswer = (res: string) => {
+  const handleSubmitAnswer = (res: string, correct: boolean) => {
     append({
       role: "user",
       content: [
         "[THIS MESSAGE IS HIDDEN TO THE USER]",
         "Meine Antwort ist: ",
         res,
-        ". Bitte erkläre mir, ob meine Antwort richtig oder falsch ist und warum. ",
+        ,
+        ". Meine Antwort ist " +
+          (correct ? "richtig" : "falsch") +
+          (correct ? "" : ". Bitte erkläre mir warum."),
         "Falls sie falsch ist, erkläre mir warum und weise auf die Regel hin die ich verletzt habe.",
         "Stelle mir dann bitte eine neue Übungsaufgabe mit 'askQuestionToChild'.",
         "STELLE SICHER DASS DU DIE NÄCHSTE FRAGE MIT 'askQuestionToChild' STELLST!",
         "Antworte sehr kurz.",
-        "Du musst nicht Fragen 'Was ist deine Antwort?' oder ähnliches da es Teil des askQuestionToChild Tool ist diese Frage zu stellen.",
+        "Der letzte Satz deiner Antwort soll sein: ",
+        "Jetzt machen wir mit einer neuen Frage weiter!",
       ].join("\n"),
     });
   };
@@ -259,6 +310,7 @@ Lass uns beginnen.`,
                 })}
                 {message.parts
                   .filter((p) => p.type === "tool-invocation")
+                  .slice(0, 1)
                   .map((p) => (
                     <div key={p.toolInvocation.toolCallId}>
                       <p className="mt-5 font-bold">

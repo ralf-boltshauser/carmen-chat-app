@@ -5,7 +5,7 @@ import { useState } from "react";
 
 interface QuestionItemProps {
   toolInvocation: ToolInvocation;
-  onSubmitAnswer: (answer: string) => void;
+  onSubmitAnswer: (answer: string, correct: boolean) => void;
 }
 
 export default function QuestionItem({
@@ -17,9 +17,10 @@ export default function QuestionItem({
   const [hasSubmitted, setHasSubmitted] = useState(false);
 
   const handleAnswerClick = (answer: string) => {
+    const isCorrect = answer == toolInvocation.args.correctAnswer;
     setSelectedAnswer(answer);
     setHasSubmitted(true);
-    onSubmitAnswer(answer);
+    onSubmitAnswer(answer, isCorrect);
   };
 
   const getButtonStyle = (option: string) => {

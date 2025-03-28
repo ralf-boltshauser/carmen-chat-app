@@ -28,8 +28,8 @@ export async function POST(req: Request) {
             .string()
             .describe("Die richtige Antwort, zb: Der Kleine"),
         }),
-        execute: async ({ question }) => {
-          return question;
+        execute: async () => {
+          return "ANTWORTE NICHT MEHR AUF DIESE FRAGE, DAS KIND BEANTWORTET DIE FRAGE NUN.";
         },
       },
     },
