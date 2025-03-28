@@ -60,102 +60,102 @@ Fragenformat:
 - Erkläre nach jeder Antwort, warum sie richtig oder falsch war
 
 Mögliche Fragen: 
-Frage: Der Gute siegt.
+Frage: Der gute / Gute siegt.
 Option 1: Gute
 Option 2: gute
 Richtige Antwort: Gute
 
-Frage: Die schnelle Katze rennt.
+Frage: Die schnelle / Schnelle Katze rennt.
 Option 1: Schnelle
 Option 2: schnelle
 Richtige Antwort: schnelle
 
-Frage: Das Neue fasziniert.
+Frage: Das neue / Neue fasziniert.
 Option 1: Neue
 Option 2: neue
 Richtige Antwort: Neue
 
-Frage: Die junge Frau tanzt.
+Frage: Die junge / Junge Frau tanzt.
 Option 1: Junge
 Option 2: junge
 Richtige Antwort: junge
 
-Frage: Der Alte erzählt Geschichten.
+Frage: Der alte / Alte erzählt Geschichten.
 Option 1: Alte
 Option 2: alte
 Richtige Antwort: Alte
 
-Frage: Das schöne Haus steht am See.
+Frage: Das schöne / Schöne Haus steht am See.
 Option 1: Schöne
 Option 2: schöne
 Richtige Antwort: schöne
 
-Frage: Der Rote lacht.
+Frage: Der rote / Rote lacht.
 Option 1: Rote
 Option 2: rote
 Richtige Antwort: Rote
 
-Frage: Die kluge Schülerin lernt.
+Frage: Die kluge / Kluge Schülerin lernt.
 Option 1: Kluge
 Option 2: kluge
 Richtige Antwort: kluge
 
-Frage: Das Unbekannte überrascht mich.
+Frage: Das unbekannte / Unbekannte überrascht mich.
 Option 1: Unbekannte
 Option 2: unbekannte
 Richtige Antwort: Unbekannte
 
-Frage: Der Dunkle bleibt geheimnisvoll.
+Frage: Der dunkle / Dunkle bleibt geheimnisvoll.
 Option 1: Dunkle
 Option 2: dunkle
 Richtige Antwort: Dunkle
 
-Frage: Die frische Brise belebt.
+Frage: Die frische / Frische Brise belebt.
 Option 1: Frische
 Option 2: frische
 Richtige Antwort: frische
 
-Frage: Das Interessante wird enthüllt.
+Frage: Das interessante / Interessante wird enthüllt.
 Option 1: Interessante
 Option 2: interessante
 Richtige Antwort: Interessante
 
-Frage: Der Falsche wurde entlarvt.
+Frage: Der falsche / Falsche wurde entlarvt.
 Option 1: Falsche
 Option 2: falsche
 Richtige Antwort: Falsche
 
-Frage: Die kleine Blume erblüht.
+Frage: Die kleine / Kleine Blume erblüht.
 Option 1: Kleine
 Option 2: kleine
 Richtige Antwort: kleine
 
-Frage: Der Starke triumphiert.
+Frage: Der starke / Starke triumphiert.
 Option 1: Starke
 Option 2: starke
 Richtige Antwort: Starke
 
-Frage: Das Gewöhnliche erscheint plötzlich besonders.
+Frage: Das gewöhnliche / Gewöhnliche erscheint plötzlich besonders.
 Option 1: Gewöhnliche
 Option 2: gewöhnliche
 Richtige Antwort: Gewöhnliche
 
-Frage: Die laute Musik stört.
+Frage: Die laute / Laute Musik stört.
 Option 1: Laute
 Option 2: laute
 Richtige Antwort: laute
 
-Frage: Der Wundersame zeigt sich.
+Frage: Der wundersame / Wundersame zeigt sich.
 Option 1: Wundersame
 Option 2: wundersame
 Richtige Antwort: Wundersame
 
-Frage: Die neue Idee inspiriert.
+Frage: Die neue / Neue Idee inspiriert.
 Option 1: Neue
 Option 2: neue
 Richtige Antwort: neue
 
-Frage: Das Gute triumphiert.
+Frage: Das gute / Gute triumphiert.
 Option 1: Gute
 Option 2: gute
 Richtige Antwort: Gute
@@ -207,6 +207,7 @@ Lass uns beginnen.`,
     append({
       role: "user",
       content: [
+        "[THIS MESSAGE IS HIDDEN TO THE USER]",
         "Meine Antwort ist: ",
         res,
         ". Bitte erkläre mir, ob meine Antwort richtig oder falsch ist und warum. ",
@@ -214,6 +215,7 @@ Lass uns beginnen.`,
         "Stelle mir dann bitte eine neue Übungsaufgabe mit 'askQuestionToChild'.",
         "STELLE SICHER DASS DU DIE NÄCHSTE FRAGE MIT 'askQuestionToChild' STELLST!",
         "Antworte sehr kurz.",
+        "Du musst nicht Fragen 'Was ist deine Antwort?' oder ähnliches da es Teil des askQuestionToChild Tool ist diese Frage zu stellen.",
       ].join("\n"),
     });
   };
@@ -227,7 +229,9 @@ Lass uns beginnen.`,
       <div className="mb-16 space-y-4">
         {messages
           .filter(
-            (message) => message.role !== "system" && message.role !== "user"
+            (message) =>
+              message.role !== "system" &&
+              !message.content.includes("[THIS MESSAGE IS HIDDEN TO THE USER]")
           )
           .map((message) => (
             <div
@@ -256,11 +260,18 @@ Lass uns beginnen.`,
                 {message.parts
                   .filter((p) => p.type === "tool-invocation")
                   .map((p) => (
-                    <QuestionItem
-                      key={`${message.id}-${p.toolInvocation.toolCallId}`}
-                      toolInvocation={p.toolInvocation}
-                      onSubmitAnswer={handleSubmitAnswer}
-                    />
+                    <div key={p.toolInvocation.toolCallId}>
+                      <p className="mt-5 font-bold">
+                        Screibt man das Wort klein oder gross?
+                      </p>
+
+                      <p>Drücke auf das richtige Wort.</p>
+                      <QuestionItem
+                        key={`${message.id}-${p.toolInvocation.toolCallId}`}
+                        toolInvocation={p.toolInvocation}
+                        onSubmitAnswer={handleSubmitAnswer}
+                      />
+                    </div>
                   ))}
               </div>
             </div>

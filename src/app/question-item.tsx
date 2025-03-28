@@ -12,6 +12,7 @@ export default function QuestionItem({
   toolInvocation,
   onSubmitAnswer,
 }: QuestionItemProps) {
+  console.log(toolInvocation.args);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [hasSubmitted, setHasSubmitted] = useState(false);
 
