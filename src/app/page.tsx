@@ -60,105 +60,215 @@ Fragenformat:
 - Erkläre nach jeder Antwort, warum sie richtig oder falsch war
 
 Mögliche Fragen: 
-Frage: Der gute / Gute siegt.
-Option 1: gute
-Option 2: Gute
-Richtige Antwort: Gute
-
-Frage: Die schnelle / Schnelle Katze rennt.
-Option 1: schnelle
-Option 2: Schnelle
-Richtige Antwort: schnelle
-
-Frage: Das neue / Neue fasziniert.
-Option 1: neue
-Option 2: Neue
-Richtige Antwort: Neue
-
-Frage: Die junge / Junge Frau tanzt.
-Option 1: junge
-Option 2: Junge
-Richtige Antwort: junge
-
-Frage: Der alte / Alte erzählt Geschichten.
-Option 1: alte
-Option 2: Alte
-Richtige Antwort: Alte
-
-Frage: Das schöne / Schöne Haus steht am See.
-Option 1: schöne
-Option 2: Schöne
-Richtige Antwort: schöne
-
-Frage: Der rote / Rote lacht.
-Option 1: rote
-Option 2: Rote
-Richtige Antwort: Rote
-
-Frage: Die kluge / Kluge Schülerin lernt.
-Option 1: kluge
-Option 2: Kluge
-Richtige Antwort: kluge
-
-Frage: Das unbekannte / Unbekannte überrascht mich.
-Option 1: unbekannte
-Option 2: Unbekannte
-Richtige Antwort: Unbekannte
-
-Frage: Der dunkle / Dunkle bleibt geheimnisvoll.
-Option 1: dunkle
-Option 2: Dunkle
-Richtige Antwort: Dunkle
-
-Frage: Die frische / Frische Brise belebt.
-Option 1: frische
-Option 2: Frische
-Richtige Antwort: frische
-
-Frage: Das interessante / Interessante wird enthüllt.
-Option 1: interessante
-Option 2: Interessante
+Frage: Alles interessante / Interessante wurde gezeigt.  
+Option 1: interessante  
+Option 2: Interessante  
 Richtige Antwort: Interessante
 
-Frage: Der falsche / Falsche wurde entlarvt.
-Option 1: falsche
-Option 2: Falsche
-Richtige Antwort: Falsche
+Frage: Einige spannende / Spannende Entwicklungen sind geplant.  
+Option 1: spannende  
+Option 2: Spannende  
+Richtige Antwort: spannende
 
-Frage: Die kleine / Kleine Blume erblüht.
-Option 1: kleine
-Option 2: Kleine
-Richtige Antwort: kleine
+Frage: Genug gute / Gute Gründe wurden genannt.  
+Option 1: gute  
+Option 2: Gute  
+Richtige Antwort: gute
 
-Frage: Der starke / Starke triumphiert.
-Option 1: starke
-Option 2: Starke
-Richtige Antwort: Starke
+Frage: Weniger interessante / Interessante Beiträge waren dabei.  
+Option 1: interessante  
+Option 2: Interessante  
+Richtige Antwort: interessante
 
-Frage: Das gewöhnliche / Gewöhnliche erscheint plötzlich besonders.
-Option 1: gewöhnliche
-Option 2: Gewöhnliche
-Richtige Antwort: Gewöhnliche
+Frage: Etwas trauriges / Trauriges beschäftigte sie lange.  
+Option 1: trauriges  
+Option 2: Trauriges  
+Richtige Antwort: Trauriges
 
-Frage: Die laute / Laute Musik stört.
-Option 1: laute
-Option 2: Laute
-Richtige Antwort: laute
+Frage: Der kluge / Kluge gewinnt das Spiel.  
+Option 1: kluge  
+Option 2: Kluge  
+Richtige Antwort: Kluge
 
-Frage: Der wundersame / Wundersame zeigt sich.
-Option 1: wundersame
-Option 2: Wundersame
-Richtige Antwort: Wundersame
+Frage: Wenig hilfreiches / Hilfreiches konnte man finden.  
+Option 1: hilfreiches  
+Option 2: Hilfreiches  
+Richtige Antwort: Hilfreiches
 
-Frage: Die neue / Neue Idee inspiriert.
-Option 1: neue
-Option 2: Neue
+Frage: Einige wichtige / Wichtige Fragen bleiben offen.  
+Option 1: wichtige  
+Option 2: Wichtige  
+Richtige Antwort: wichtige
+
+Frage: Solche hilfreichen / Hilfreichen Tipps sind Gold wert.  
+Option 1: hilfreichen  
+Option 2: Hilfreichen  
+Richtige Antwort: hilfreichen
+
+Frage: Mehrere kluge / Kluge Vorschläge wurden diskutiert.  
+Option 1: kluge  
+Option 2: Kluge  
+Richtige Antwort: kluge
+
+Frage: Kein neuer / Neuer Vorschlag überzeugte.  
+Option 1: neuer  
+Option 2: Neuer  
+Richtige Antwort: neuer
+
+Frage: Alles wichtige / Wichtige wurde erklärt.  
+Option 1: wichtige  
+Option 2: Wichtige  
+Richtige Antwort: Wichtige
+
+Frage: Solch ein guter / Guter Moment ist selten.  
+Option 1: guter  
+Option 2: Guter  
+Richtige Antwort: guter
+
+Frage: Nichts neues / Neues wurde beschlossen.  
+Option 1: neues  
+Option 2: Neues  
+Richtige Antwort: Neues
+
+Frage: Kein guter / Guter Plan wurde präsentiert.  
+Option 1: guter  
+Option 2: Guter  
+Richtige Antwort: guter
+
+Frage: Wenig gutes / Gutes war an dem Vorschlag.  
+Option 1: gutes  
+Option 2: Gutes  
+Richtige Antwort: Gutes
+
+Frage: Einige neue / Neue Funktionen wurden hinzugefügt.  
+Option 1: neue  
+Option 2: Neue  
 Richtige Antwort: neue
 
-Frage: Das gute / Gute triumphiert.
-Option 1: gute
-Option 2: Gute
-Richtige Antwort: Gute
+Frage: Kein verständlicher / Verständlicher Grund wurde genannt.  
+Option 1: verständlicher  
+Option 2: Verständlicher  
+Richtige Antwort: verständlicher
+
+Frage: Mehr interessante / Interessante Beiträge erscheinen bald.  
+Option 1: interessante  
+Option 2: Interessante  
+Richtige Antwort: interessante
+
+Frage: Weniger gute / Gute Ideen wurden eingebracht.  
+Option 1: gute  
+Option 2: Gute  
+Richtige Antwort: gute
+
+Frage: Alles schöne / Schöne verblasst mit der Zeit.  
+Option 1: schöne  
+Option 2: Schöne  
+Richtige Antwort: Schöne
+
+Frage: Allerei seltsame / Seltsame Dinge lagen herum.  
+Option 1: seltsame  
+Option 2: Seltsame  
+Richtige Antwort: seltsame
+
+Frage: Die schnelle / Schnelle gewinnt das Rennen.  
+Option 1: schnelle  
+Option 2: Schnelle  
+Richtige Antwort: Schnelle
+
+Frage: Mehr hilfreiche / Hilfreiche Tipps braucht man.  
+Option 1: hilfreiche  
+Option 2: Hilfreiche  
+Richtige Antwort: hilfreiche
+
+Frage: Alles bekannte / Bekannte ist langweilig geworden.  
+Option 1: bekannte  
+Option 2: Bekannte  
+Richtige Antwort: Bekannte
+
+Frage: Nichts gutes / Gutes kam dabei heraus.  
+Option 1: gutes  
+Option 2: Gutes  
+Richtige Antwort: Gutes
+
+Frage: Mehr interessantes / Interessantes wird folgen.  
+Option 1: interessantes  
+Option 2: Interessantes  
+Richtige Antwort: Interessantes
+
+Frage: Einige schöne / Schöne Tage liebe ich.  
+Option 1: schöne  
+Option 2: Schöne  
+Richtige Antwort: schöne
+
+Frage: Weniger hilfreiches / Hilfreiches stand im Dokument.  
+Option 1: hilfreiches  
+Option 2: Hilfreiches  
+Richtige Antwort: Hilfreiches
+
+Frage: Der starke / Starke beeindruckt uns.  
+Option 1: starke  
+Option 2: Starke  
+Richtige Antwort: Starke
+
+Frage: Etwas spannendes / Spannendes passierte im Film.  
+Option 1: spannendes  
+Option 2: Spannendes  
+Richtige Antwort: Spannendes
+
+Frage: Allerei komische / Komische Vorfälle ereigneten sich.  
+Option 1: komische  
+Option 2: Komische  
+Richtige Antwort: komische
+
+Frage: Etwas schönes / Schönes sah ich im Schaufenster.  
+Option 1: schönes  
+Option 2: Schönes  
+Richtige Antwort: Schönes
+
+Frage: Allerei lustige / Lustige Ideen kamen auf.  
+Option 1: lustige  
+Option 2: Lustige  
+Richtige Antwort: lustige
+
+Frage: Genug hilfreiche / Hilfreiche Ideen waren vorhanden.  
+Option 1: hilfreiche  
+Option 2: Hilfreiche  
+Richtige Antwort: hilfreiche
+
+Frage: Viele junge / Junge Menschen engagieren sich.  
+Option 1: junge  
+Option 2: Junge  
+Richtige Antwort: junge
+
+Frage: Genug kluge / Kluge Köpfe arbeiteten daran.  
+Option 1: kluge  
+Option 2: Kluge  
+Richtige Antwort: kluge
+
+Frage: Mehrere hilfreiche / Hilfreiche Tools wurden genutzt.  
+Option 1: hilfreiche  
+Option 2: Hilfreiche  
+Richtige Antwort: hilfreiche
+
+Frage: Viele bekannte / Bekannte waren anwesend.  
+Option 1: bekannte  
+Option 2: Bekannte  
+Richtige Antwort: bekannte
+
+Frage: Genug neue / Neue Argumente wurden vorgebracht.  
+Option 1: neue  
+Option 2: Neue  
+Richtige Antwort: neue
+
+Frage: Mehrere gute / Gute Gründe sprechen dafür.  
+Option 1: gute  
+Option 2: Gute  
+Richtige Antwort: gute
+
+Frage: Viele kluge / Kluge Köpfe arbeiten daran.  
+Option 1: kluge  
+Option 2: Kluge  
+Richtige Antwort: kluge
 
 WICHTIG: Stelle in JEDER Nachricht genau EINE Frage mit "askQuestionChild". Beginne mit einfachen Beispielen und steigere langsam die Schwierigkeit.
 
