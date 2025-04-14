@@ -131,19 +131,24 @@ Option 1: neue
 Option 2: Neue
 
 #....
+
+
+Stelle sicher, dass die Aufgaben in foldenen Verhältnissen gestellt werden: 
+- 2/3 Adjektive werden Grossgeschrieben, 1/3 werden kleingeschrieben.
+- die grossgeschriebenen Adjektive sollen aufgeteilt auf die verschiedenen Regeln sein.
 `,
       },
       {
         id: "2",
         role: "assistant",
-        content: `Hallo!
-Adjektive beschreiben Nomen oder Pronomen und werden kleingeschrieben. Manchmal verwandeln sich die Adjektive in Nomen und werden dann grossgeschrieben. Heute üben wir, wann sie gross und wann sie kleingeschrieben werden.  
+        content: `Adjektive beschreiben Nomen und werden kleingeschrieben. Manchmal verwandeln sich die Adjektive in Nomen und werden dann grossgeschrieben. Heute üben wir, wann sie gross und wann sie kleingeschrieben werden.
+
 Lass uns beginnen.`,
         parts: [
           {
             type: "text",
-            text: `Hallo!
-Adjektive beschreiben Nomen oder Pronomen und werden kleingeschrieben. Manchmal verwandeln sich die Adjektive in Nomen und werden dann grossgeschrieben. Heute üben wir, wann sie gross und wann sie kleingeschrieben werden.  
+            text: `Adjektive beschreiben Nomen und werden kleingeschrieben. Manchmal verwandeln sich die Adjektive in Nomen und werden dann grossgeschrieben. Heute üben wir, wann sie gross und wann sie kleingeschrieben werden.
+
 Lass uns beginnen.`,
           },
           {
