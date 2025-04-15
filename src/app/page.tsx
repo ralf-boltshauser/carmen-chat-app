@@ -93,7 +93,7 @@ Beispiel für ein potentiellen Verlauf!
 # Asisstent
 Lass uns beginnen.
 
-Screibt man das Wort klein oder gross?
+Schreibt man das Wort klein oder gross?
 
 Drücke auf das richtige Wort.
 
@@ -241,7 +241,7 @@ Lass uns beginnen.`,
                   .map((p) => (
                     <div key={p.toolInvocation.toolCallId}>
                       <p className="mt-5 font-bold">
-                        Screibt man das Wort klein oder gross?
+                        Schreibt man das Wort klein oder gross?
                       </p>
 
                       <p>Drücke auf das richtige Wort.</p>
