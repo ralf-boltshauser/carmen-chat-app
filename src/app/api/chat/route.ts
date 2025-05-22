@@ -1,3 +1,4 @@
+import { saveMessageToDB } from "@/lib/db";
 import { openai } from "@ai-sdk/openai";
 import { streamText } from "ai";
 import { z } from "zod";
@@ -6,7 +7,17 @@ import { z } from "zod";
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
-  const { messages } = await req.json();
+  const { messages, chatId } = await req.json();
+
+  // Save user message (last message in the array)
+  const userMsg = messages[messages.length - 1];
+  if (userMsg && chatId) {
+    await saveMessageToDB({
+      chatId,
+      role: "USER",
+      content: userMsg.content,
+    });
+  }
 
   const result = streamText({
     model: openai("gpt-4o-mini"),
@@ -33,6 +44,17 @@ export async function POST(req: Request) {
         },
       },
     },
+  });
+
+  // Save assistant message after streaming is finished
+  result.text.then(async (fullAssistantMsg) => {
+    if (fullAssistantMsg && chatId) {
+      await saveMessageToDB({
+        chatId,
+        role: "ASSISTANT",
+        content: fullAssistantMsg,
+      });
+    }
   });
 
   return result.toDataStreamResponse();

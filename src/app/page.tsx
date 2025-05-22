@@ -1,11 +1,14 @@
 "use client";
 
+import { useSessionStore } from "@/lib/session-store";
 import { useChat } from "@ai-sdk/react";
 import { useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 
 export default function Chat() {
+  const { chatId } = useSessionStore();
   const { messages, input, handleInputChange, handleSubmit } = useChat({
+    id: chatId,
     initialMessages: [
       {
         id: "1",
@@ -364,7 +367,12 @@ Schritt 10. Dann beginnt der Ablauf wieder bei Schritt 1. und geht immer weiter 
         <div ref={bottomRef} />
       </div>
 
-      <form onSubmit={handleSubmit} className="fixed bottom-0 w-full max-w-md">
+      <form
+        onSubmit={(e) => {
+          handleSubmit(e, { body: { chatId } });
+        }}
+        className="fixed bottom-0 w-full max-w-md"
+      >
         <div className="relative">
           <input
             className="w-full p-4 pr-12 rounded-full border border-gray-200 dark:border-gray-800 bg-white dark:bg-zinc-900 shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400"
