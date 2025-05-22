@@ -2,6 +2,8 @@ import { prisma } from "@/lib/client";
 import Link from "next/link";
 import { DownloadChatsButton } from "./DownloadChatsButton";
 
+export const dynamic = "force-dynamic";
+
 export default async function Chats() {
   const chats = await prisma.chat.findMany({
     orderBy: { createdAt: "desc" },
