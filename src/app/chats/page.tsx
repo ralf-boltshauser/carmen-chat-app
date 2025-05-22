@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/client";
 import Link from "next/link";
+import { DownloadChatsButton } from "./DownloadChatsButton";
 
 export default async function Chats() {
   const chats = await prisma.chat.findMany({
@@ -9,6 +10,7 @@ export default async function Chats() {
   return (
     <div className="max-w-xl mx-auto py-8">
       <h1 className="text-2xl font-bold mb-4">Alle Chats</h1>
+      <DownloadChatsButton />
       <ul className="space-y-2">
         {chats.map((chat) => (
           <li key={chat.id}>
