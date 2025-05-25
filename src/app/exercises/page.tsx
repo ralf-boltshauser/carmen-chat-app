@@ -2,13 +2,29 @@
 
 import { useSessionStore } from "@/lib/session-store";
 import { useChat } from "@ai-sdk/react";
-import { useEffect, useRef } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 
 export default function Chat() {
-  const { chatId } = useSessionStore();
+  const { chatId, setChatId } = useSessionStore();
+  const searchParams = useSearchParams();
+  const chatIdFromUrl = searchParams.get("chatId");
+  const chatIdToUse = chatIdFromUrl || chatId;
+
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (chatIdFromUrl) {
+      setChatId(chatIdFromUrl);
+    }
+  }, [chatIdFromUrl, setChatId]);
+
   const { messages, input, handleInputChange, handleSubmit } = useChat({
-    id: chatId,
+    id: chatIdToUse,
     initialMessages: [
       {
         id: "1",
@@ -311,6 +327,14 @@ Dieser Ablauf wiederholt sich durchgehend ab Aufgabe 4.
 
   return (
     <div className="flex flex-col w-full max-w-md py-24 mx-auto stretch">
+      {mounted && chatIdToUse && (
+        <div
+          className="absolute right-8 top-8 text-3xl text-gray-300 select-all font-bold tracking-tight"
+          style={{ zIndex: 10 }}
+        >
+          {chatIdToUse}
+        </div>
+      )}
       <div className="flex flex-col gap-4 pb-24">
         {messages
           .filter((message) => message.role !== "system")

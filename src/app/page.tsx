@@ -2,13 +2,29 @@
 
 import { useSessionStore } from "@/lib/session-store";
 import { useChat } from "@ai-sdk/react";
-import { useEffect, useRef } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 
 export default function Chat() {
-  const { chatId } = useSessionStore();
+  const { chatId, setChatId } = useSessionStore();
+  const searchParams = useSearchParams();
+  const chatIdFromUrl = searchParams.get("chatId");
+  const chatIdToUse = chatIdFromUrl || chatId;
+
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (chatIdFromUrl) {
+      setChatId(chatIdFromUrl);
+    }
+  }, [chatIdFromUrl, setChatId]);
+
   const { messages, input, handleInputChange, handleSubmit } = useChat({
-    id: chatId,
+    id: chatIdToUse,
     initialMessages: [
       {
         id: "1",
@@ -89,7 +105,7 @@ Hast du die Regel verstanden?
 
 Wenn das Kind «ja» sagt, machst du weiter.
 
-Wenn das Kind „nein“ sagt, erklärst du die Regel und fragst noch einmal: «Hast du die Regel verstanden?». Sagt das Kind ein zweites Mal, sagst du freundlich, dass es während dem Üben klarer wird und gehst zur Regel 2 weiter.
+Wenn das Kind „nein" sagt, erklärst du die Regel und fragst noch einmal: «Hast du die Regel verstanden?». Sagt das Kind ein ZWEITES Mal, sagst du freundlich, dass es während dem Üben klarer wird und gehst zur Regel 2 weiter.
 
  
 
@@ -103,7 +119,7 @@ Hast du die Regel verstanden?
 
 Wenn das Kind «ja» sagt, machst du weiter.
 
-Wenn das Kind „nein“ sagt, erklärst du die Regel und fragst noch einmal: «Hast du die Regel verstanden?». Sagt das Kind ein ZWEITES Mal, sagst du freundlich, dass es während dem Üben klarer wird und gehst zur Regel 3 weiter.
+Wenn das Kind „nein" sagt, erklärst du die Regel und fragst noch einmal: «Hast du die Regel verstanden?». Sagt das Kind ein ZWEITES Mal, sagst du freundlich, dass es während dem Üben klarer wird und gehst zur Regel 3 weiter.
 
  
 
@@ -113,7 +129,7 @@ etwas, nichts, alles, wenig, viel, viele, mehr, weniger, mehrere, einige, allerl
 
 Beispiel: „Ich habe etwas Schönes gesehen.“
 
-(Achtung: Wenn nach dem Wort „etwas“ ein Vergleich folgt, schreibt man das Adjektiv klein.
+(Achtung: Wenn nach dem Wort „etwas" ein Vergleich folgt, schreibt man das Adjektiv klein.
 
 Ausnahme: „Er ist etwas grösser als du.“)
 
@@ -125,7 +141,7 @@ Hast du die Regel verstanden?
 
 Wenn das Kind «ja» sagt, machst du mit der Übung weiter.
 
-Wenn das Kind „nein“ sagt, erklärst du die Regel und fragst noch einmal: «Hast du die Regel verstanden?». Sagt das Kind ein ZWEITES Mal, sagst du freundlich, dass es während dem Üben klarer wird und gehst zur Regel 3 weiter.
+Wenn das Kind „nein" sagt, erklärst du die Regel und fragst noch einmal: «Hast du die Regel verstanden?». Sagt das Kind ein ZWEITES Mal, sagst du freundlich, dass es während dem Üben klarer wird und gehst zur Regel 3 weiter.
 
  
 
@@ -159,9 +175,9 @@ Wenn Gross-/Kleinschreibung falsch ist:
 
 → „Das ist falsch. Das Wort wird gross/klein geschrieben, weil … (Regelerklärung in ganzen Sätzen).“
 
-Wichtig: Wenn das Kind ein Wort wie „Schlaue“ nennt, werte das als Antwort auf die Frage zur Gross-/Kleinschreibung. Entscheide, ob gross oder klein richtig ist, und gib Rückmeldung wie bei „gross“ oder „klein“.
+Wichtig: Wenn das Kind ein Wort wie „Schlaue" nennt, werte das als Antwort auf die Frage zur Gross-/Kleinschreibung. Entscheide, ob gross oder klein richtig ist, und gib Rückmeldung wie bei „gross" oder „klein".
 
-Wenn die Gross-/Kleinschreibung richtig ist, aber ein Tippfehler im Adjektiv vorliegt (z. B. „Schoenes“ statt „Schönes“):
+Wenn die Gross-/Kleinschreibung richtig ist, aber ein Tippfehler im Adjektiv vorliegt (z. B. „Schoenes" statt „Schönes"):
 
 → „Das ist richtig, aber du hast einen Schreibfehler im Wort.“
 
@@ -334,6 +350,14 @@ Schritt 10. Dann beginnt der Ablauf wieder bei Schritt 1. und geht immer weiter 
 
   return (
     <div className="flex flex-col w-full max-w-md py-24 mx-auto stretch">
+      {mounted && chatIdToUse && (
+        <div
+          className="absolute right-8 top-8 text-3xl text-gray-300 select-all font-bold tracking-tight"
+          style={{ zIndex: 10 }}
+        >
+          {chatIdToUse}
+        </div>
+      )}
       <div className="flex flex-col gap-4 pb-24">
         {messages
           .filter((message) => message.role !== "system")
