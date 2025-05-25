@@ -337,7 +337,16 @@ Schritt 10. Dann beginnt der Ablauf wieder bei Schritt 1. und geht immer weiter 
       {
         id: "2",
         role: "assistant",
-        content: "Hallo, bist du bereit?",
+        content: `Schön, dass du da bist. Heute lernen wir gemeinsam!
+Du weisst, dass man Adjektive normalerweise klein schreibt.
+Jetzt lernst du, wann sie sich in Nomen verwandeln.
+
+Als Erstes erkläre ich dir drei Regeln und danach beginnen wir mit der Übung.
+
+Regel 1:
+Adjektive schreibt man klein, wenn sie direkt ein Nomen beschreiben.
+Beispiel: „Der kleine Junge lacht.“
+Hast du die Regel verstanden?`,
       },
     ],
   });
